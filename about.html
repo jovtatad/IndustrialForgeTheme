@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Forge</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        undefined: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            950: '#451a03'
+                        },
+                        slate: {
+                            950: '#020617'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Roboto Slab', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background-color: #f59e0b;
+            color: #020617;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #d97706;
+            transform: scale(1.05);
+        }
+        .btn-secondary {
+            background-color: #0f172a;
+            border: 1px solid #f59e0b;
+            color: #f59e0b;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #1e293b;
+            transform: scale(1.05);
+        }
+        .service-card {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border-left: 4px solid #f59e0b;
+        }
+        .capability-block {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-top: 3px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Header -->
+    <header class="bg-slate-950 border-b border-undefined-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-undefined-500 flex items-center justify-center">
+                    <i data-feather="tool" class="text-slate-950"></i>
+                </div>
+                <span class="text-xl font-heading font-bold">Industrial<span class="text-undefined-500">Forge</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-undefined-400 transition">Home</a>
+                <a href="about.html" class="hover:text-undefined-400 transition">About</a>
+                <a href="services.html" class="hover:text-undefined-400 transition">Services</a>
+<a href="#" class="hover:text-undefined-400 transition">Projects</a>
+                <a href="industries.html" class="hover:text-undefined-400 transition">Industries</a>
+                <a href="#" class="hover:text-undefined-400 transition">Safety</a>
+                <a href="#" class="hover:text-undefined-400 transition">Blog</a>
+                <a href="#" class="hover:text-undefined-400 transition">Contact</a>
+</nav>
+<button class="md:hidden text-undefined-400">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg py-20 relative overflow-hidden">
+        <div id="vanta-bg" class="absolute inset-0 z-0"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6">
+                    Precision <span class="text-undefined-500">Mechanical Solutions</span> For Industrial Excellence
+                </h1>
+                <p class="text-xl mb-8 text-slate-300">
+                    Specialized mechanical fitting, welding fabrication, and equipment repair services for demanding industrial environments.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="btn-primary px-8 py-3 rounded-lg font-semibold">
+                        Our Services
+                    </button>
+                    <button class="btn-secondary px-8 py-3 rounded-lg font-semibold">
+                        View Projects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <img src="http://static.photos/industry/640x360/4" alt="Industrial Facility" class="rounded-xl shadow-2xl">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">About <span class="text-undefined-500">IndustrialForge</span></h2>
+                    <p class="text-slate-300 mb-6">
+                        With over two decades of experience, IndustrialForge has established itself as a trusted partner for critical industrial operations across multiple sectors. Our team of certified specialists combines technical expertise with unwavering commitment to safety and quality.
+                    </p>
+                    <p class="text-slate-300 mb-6">
+                        We specialize in precision mechanical fitting, advanced welding fabrication, and comprehensive equipment repair services. Our approach integrates cutting-edge technology with time-tested methodologies to deliver solutions that exceed industry standards.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="mr-3 text-undefined-500">
+                                <i data-feather="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-slate-300">Certified Welding</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="mr-3 text-undefined-500">
+                                <i data-feather="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-slate-300">Precision Fitting</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="mr-3 text-undefined-500">
+                                <i data-feather="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-slate-300">24/7 Support</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="mr-3 text-undefined-500">
+                                <i data-feather="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-slate-300">Quality Assured</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary px-6 py-3 rounded-lg font-semibold">
+                        Our History
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+<section class="py-20 bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our <span class="text-undefined-500">Specialized</span> Services</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Comprehensive industrial solutions tailored to your specific requirements with precision and reliability.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card rounded-xl p-6 card-hover transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-undefined-500 flex items-center justify-center mb-4">
+                        <i data-feather="settings" class="text-slate-950"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Mechanical Fitting</h3>
+                    <p class="text-slate-300 mb-4">
+                        Precision assembly and installation of mechanical systems with tight tolerances for optimal performance.
+                    </p>
+                    <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                        Learn more
+                        <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card rounded-xl p-6 card-hover transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-undefined-500 flex items-center justify-center mb-4">
+                        <i data-feather="cpu" class="text-slate-950"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Welding & Fabrication</h3>
+                    <p class="text-slate-300 mb-4">
+                        Custom metal fabrication and welding services using advanced techniques for durable industrial structures.
+                    </p>
+                    <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                        Learn more
+                        <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card rounded-xl p-6 card-hover transition duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-undefined-500 flex items-center justify-center mb-4">
+                        <i data-feather="tool" class="text-slate-950"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Equipment Repair</h3>
+                    <p class="text-slate-300 mb-4">
+                        Expert diagnostics and repair services to restore industrial equipment to peak operational condition.
+                    </p>
+                    <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                        Learn more
+                        <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capability Statement Block -->
+    <section class="py-16 capability-block">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-undefined-500 mb-6">
+                    <i data-feather="file-text" class="text-slate-950"></i>
+                </div>
+                <h2 class="text-3xl font-heading font-bold mb-4">Download Our Capability Statement</h2>
+                <p class="text-slate-300 mb-8 max-w-2xl mx-auto">
+                    Discover our full range of industrial services, technical capabilities, and project experience in our comprehensive capability statement.
+                </p>
+                <button class="btn-secondary px-8 py-3 rounded-lg font-semibold inline-flex items-center">
+                    <i data-feather="download" class="mr-2"></i>
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="py-20 bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Featured <span class="text-undefined-500">Projects</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Explore our recent industrial projects showcasing our expertise and commitment to excellence.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="rounded-xl overflow-hidden card-hover transition duration-300">
+                    <img src="http://static.photos/industry/640x360/1" alt="Project" class="w-full h-48 object-cover">
+                    <div class="bg-slate-800 p-6">
+                        <span class="text-undefined-400 text-sm">Oil & Gas</span>
+                        <h3 class="text-xl font-heading font-bold mt-2 mb-3">Offshore Pipeline Installation</h3>
+                        <p class="text-slate-300 mb-4">
+                            Precision mechanical fitting for subsea pipeline infrastructure in challenging marine conditions.
+                        </p>
+                        <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                            View Case Study
+                            <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project Card 2 -->
+                <div class="rounded-xl overflow-hidden card-hover transition duration-300">
+                    <img src="http://static.photos/construction/640x360/2" alt="Project" class="w-full h-48 object-cover">
+                    <div class="bg-slate-800 p-6">
+                        <span class="text-undefined-400 text-sm">Manufacturing</span>
+                        <h3 class="text-xl font-heading font-bold mt-2 mb-3">Custom Fabrication Facility</h3>
+                        <p class="text-slate-300 mb-4">
+                            Design and construction of specialized processing equipment for high-volume production.
+                        </p>
+                        <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                            View Case Study
+                            <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project Card 3 -->
+                <div class="rounded-xl overflow-hidden card-hover transition duration-300">
+                    <img src="http://static.photos/technology/640x360/3" alt="Project" class="w-full h-48 object-cover">
+                    <div class="bg-slate-800 p-6">
+                        <span class="text-undefined-400 text-sm">Power Generation</span>
+                        <h3 class="text-xl font-heading font-bold mt-2 mb-3">Turbine Maintenance Overhaul</h3>
+                        <p class="text-slate-300 mb-4">
+                            Comprehensive repair and refurbishment of industrial turbines for extended service life.
+                        </p>
+                        <a href="#" class="text-undefined-400 hover:text-undefined-300 flex items-center">
+                            View Case Study
+                            <i data-feather="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-secondary px-8 py-3 rounded-lg font-semibold">
+                    View All Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 hero-bg">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center bg-slate-800 rounded-2xl p-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Ready to Start Your Project?</h2>
+                <p class="text-slate-300 mb-8 max-w-2xl mx-auto">
+                    Contact our team of industrial specialists to discuss your requirements and receive a customized solution.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="btn-primary px-8 py-3 rounded-lg font-semibold">
+                        Get in Touch
+                    </button>
+                    <button class="btn-secondary px-8 py-3 rounded-lg font-semibold">
+                        Request Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-undefined-900 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-undefined-500 flex items-center justify-center">
+                            <i data-feather="tool" class="text-slate-950"></i>
+                        </div>
+                        <span class="text-xl font-heading font-bold">Industrial<span class="text-undefined-500">Forge</span></span>
+                    </div>
+                    <p class="text-slate-400 mb-6">
+                        Specialized industrial services delivering precision solutions for demanding mechanical applications.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-undefined-400">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-undefined-400">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-undefined-400">
+                            <i data-feather="linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-heading font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Mechanical Fitting</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Welding & Fabrication</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Equipment Repair</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Maintenance Programs</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Consulting Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-heading font-bold mb-6">Industries</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Oil & Gas</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Power Generation</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Manufacturing</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Mining</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-undefined-400">Petrochemical</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-heading font-bold mb-6">Contact</h3>
+                    <ul class="space-y-3 text-slate-400">
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="w-5 h-5 mr-3 text-undefined-400"></i>
+                            <span>123 Industrial Way, Suite 100<br>Metro City, MC 12345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="phone" class="w-5 h-5 mr-3 text-undefined-400"></i>
+                            <span>(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="w-5 h-5 mr-3 text-undefined-400"></i>
+                            <span>info@industrialforge.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-undefined-900 text-center text-slate-500 text-sm">
+                <p>&copy; 2023 Industrial Forge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        feather.replace();
+        
+        // Initialize Vanta.js background
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xf59e0b,
+            color2: 0x0f172a,
+            backgroundColor: 0x020617
+        });
+    </script>
+</body>
+</html>
